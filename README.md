@@ -1,10 +1,39 @@
 # Local AI testing
 
-Notes and results from running AI models on my own computers, mostly for coding tasks.
+A record of the AI models I've run on my own computers: what was tested, with which settings, and what came out. The aim
+is to compare future models and setups against these results.
 
-## Guides
+## What's here
 
-- [Run Qwen4 on the MacBook](mac-setup.md): install, start, speed test and cleanup.
+| File | What it has |
+|---|---|
+| [models.md](models.md) | Every model and version tried, how it ran, and the verdict |
+| [coding-tests.md](coding-tests.md) | Coding jobs: results by model, tool, settings and type of instructions |
+| [landing-page-test.md](landing-page-test.md) | The same web page built by each model, with and without planning |
+| [speed.md](speed.md) | Tokens per second, memory use, and engine comparisons |
+| [how-we-test.md](how-we-test.md) | The method, the current settings, mistakes to avoid, and a template for new tests |
+| [mac-setup.md](mac-setup.md) | Guide to run Qwen4 on the MacBook |
+
+## Main findings so far
+
+1. **Best local setup for coding:** Qwen4-35B-A3B Compact on Strata with Qwen Code, low thinking effort and a thinking
+   limit. It solved 3 of 5 real jobs and nearly solved the other 2.
+2. **Haiku 5.5 is still well ahead:** 5 of 5 on the same jobs, in 29 to 101 seconds each, for about $0.20 in total. Qwen4
+   took 11 to 50 minutes each, for free.
+3. **A written spec helps.** Haiku went from 2 of 5 to 5 of 5. Qwen4 went from 6 of 7 to 7 of 7 checks. The spec supplies the
+   small details a model otherwise guesses wrong. On SpecGraph #240, Qwen4 passed the hidden tests only with the spec.
+4. **A step-by-step plan on top of the spec hasn't helped.** On one job it was slower, and on another the result didn't
+   compile. That is two jobs, one run each, and one of those runs
+   had seen earlier grades (see coding-tests.md).
+5. **The tool around the model matters a lot.** The same Qwen4 changed nothing with Pi or Claude Code, and made real progress
+   with Qwen Code.
+6. **More thinking can hurt.** On high effort, Qwen4 filled its memory with thinking and ran out of time.
+7. **A bigger graphics card didn't fix the September models.** They changed no files on 16, 32 or 48 GB cards.
+8. **Qwen4 struggles with medium-sized changes.** On #240 it spent most of its 50 minutes reading and thinking, and none of
+   its three runs delivered finished work.
+9. **For web page design, Qwen3.8-27B looks better** than Qwen4, which is faster but more generic.
+
+Most results are **one run each**, so treat small differences as hints.
 
 ## Computers
 
@@ -16,21 +45,14 @@ Notes and results from running AI models on my own computers, mostly for coding 
 | Strata version | 0.1.75.2 | not installed yet |
 | Qwen4 writing speed | about 108 tokens per second | not measured yet |
 
-Both use the same model: Qwen4-35B-A3B, "Strata Compact" version.
+## Timeline
 
-## Results so far
-
-**Does a written spec help the model?** Yes, in both tests so far (one run each):
-
-| Test | Without a spec | With a spec | With a spec and a plan |
-|---|---|---|---|
-| Haiku 5.5, 5 tasks (2026-12-08) | 2 of 5 solved | 5 of 5 solved | not tested |
-| Qwen4, SpecGraph #198 (2026-12-10) | 6 of 7 checks, 35 min | 7 of 7 checks, 31 min | 7 of 7 checks, 40 min |
-| Qwen4, SpecGraph #240 (2026-12-18) | running | running | running |
-
-**Qwen4 at home or Haiku in the cloud?** On the same 5 coding tasks, with specs:
-
-| | Solved | Time per task | Cost |
-|---|---|---|---|
-| Haiku 5.5 | 5 of 5 | 0.5 to 2 min | about $0.20 in total |
-| Qwen4 on the PC | 3 of 5, and 2 nearly | 15 to 50 min | free |
+| Date | What was tested |
+|---|---|
+| 2026-09-10 to 09-14 | Speed on the PC: Ollama against llama.cpp with Vulkan; how much context fits |
+| September 2026 | Landing page test and planning experiment |
+| 2026-09-23 to 09-24 | Coding jobs with the September models; rented graphics cards |
+| 2026-12-07 | Qwen4 on Strata with four different coding tools |
+| 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
+| 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
+| 2026-12-18 | SpecGraph #240 with three kinds of instructions; MacBook guide |

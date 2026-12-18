@@ -1,0 +1,183 @@
+# Coding tests
+
+Each real job is a change that was already made in one of my projects. The model starts from the code as it was before, and
+is graded with the tests that came with the real change, which it never sees. See [how-we-test.md](how-we-test.md).
+
+Unless noted, every result is **one run**.
+
+## The jobs
+
+| Short name | Project | What it asks for | Hidden tests |
+|---|---|---|---|
+| Gym (`2bd3ca0`) | Villaflores, Java | Don't charge a month twice | 24 |
+| Rates (`e591677`) | Villaflores, Java | Reject a new rate that starts on a day already charged | 7 |
+| Insurance (`fddce04`) | Villaflores, Java | Use the year's rate for all three payments | 20 |
+| Bank file (`4e2f78a`) | Villaflores, Java | Unusual names must not block the file | 67 |
+| PDF (`812b0a9`) | Villaflores, Java | Correct totals and labels on statements | 13 (4 fail before any change) |
+| #190 (`c153642`) | SpecGraph, Go | One-line fix | 1 |
+| #210 (`fd8f0e4`) | SpecGraph, Go | Respect a setting in 7 places | not recorded |
+| #198 (`796640b`) | SpecGraph, Go | Let an option be given several times | 7 |
+| #240 (`2268ab6`) | SpecGraph, Go | Warn when a rule finds nothing in its files | 8 new tests, plus 1 new case in an existing one |
+
+## 1. Qwen4 settings (2026-12-08)
+
+Qwen4-35B-A3B Compact, Strata, Qwen Code, 120K context, 50-minute limit, spec as instructions. Cells show tests passed and time.
+
+| Job | High effort | Low effort | Low + 4,000 thinking limit | **Final: low + 8,000 limit + anti-loop** |
+|---|---|---|---|---|
+| Gym | 24/24, 3 min | 24/24, 27 min | 24/24, 5 min | **24/24, 25 min** |
+| Rates | 3/7, 50 min (cut off) | 3/7, 13 min (1) | 7/7, 13 min (2) | **7/7, 18 min** |
+| Insurance | doesn't compile, 50 min (cut off) | 20/20, 5 min | not run | **20/20, 29 min** |
+| Bank file | 66/67, 16 min | not run | not run | **65/67, 11 min** |
+| PDF | not finished | not run | no changes, stuck in a loop (3) | **12/13, 50 min** (4) |
+
+1. The logic was right. The tests compare an exact message that the instructions didn't give.
+2. From here on, the instructions include that exact message, so columns before and after aren't fully comparable.
+3. The saved log shows 10/13 for this run. **That number is wrong:** the grader looked at another job's folder.
+4. An earlier PDF run with a limit of 8,000 ended after 37 minutes with code that didn't compile.
+
+**What we learned:** on high effort Qwen4 spent 15,000 to 22,000 tokens thinking per reply. That filled its context, so the
+tool kept summarizing and rereading files. Gym times vary from 3 to 27 minutes, which shows how much single runs can differ.
+
+The grader flagged that test files were touched in three runs: Gym on high effort, Gym with the 4,000 limit, and Rates in the
+final setup. Grading uses the real tests, so those scores stand.
+
+**Final setup, all five jobs:** 274 requests, 16.0M tokens read (66% from cache), 532K written (72% thinking), 129 minutes
+of model time, about 69 tokens per second overall.
+
+## 2. Qwen4 against Haiku 5.5 (2026-12-08)
+
+Same jobs, instructions and grader. Haiku ran in Claude Code with its default effort and none of my personal settings.
+
+| Job | Qwen4, final setup | Haiku 5.5 |
+|---|---|---|
+| Gym | 24/24, 25 min | 24/24, 44 s |
+| Rates | 7/7, 18 min | 7/7, 60 s |
+| Insurance | 20/20, 29 min | 20/20, 29 s |
+| Bank file | 65/67, 11 min | 67/67, 75 s |
+| PDF | 12/13, 50 min | 13/13, 101 s |
+| **Fully solved** | **3 of 5** | **5 of 5** |
+| **Cost** | free | about $0.20 |
+
+Each model used a different tool, so this compares two complete setups and not only the models.
+
+## 3. Does a spec help? Haiku 5.5 (2026-12-08)
+
+The plain report gives the symptom and one sentence on what should happen. The spec adds the cause, scenarios and limits.
+
+| Job | With the spec (OpenSpec) | With a plain bug report |
+|---|---|---|
+| Gym | 24/24, 44 s | 24/24, 38 s |
+| Rates | 7/7, 60 s | 6/7, 52 s |
+| Insurance | 20/20, 29 s | 19/20, 43 s |
+| Bank file | 67/67, 75 s | 63/67, 59 s |
+| PDF (5) | 13/13, 101 s | 13/13, 102 s |
+| **Fully solved** | **5 of 5** | **2 of 5** |
+| **Cost** | about $0.20 | about $0.18 |
+
+5. The PDF job's "spec" was a detailed validation note, not an OpenSpec change.
+
+All 6 failures were small details that only the spec stated. The specs were written after someone had studied each bug, so they
+are better than a first draft would be.
+
+## 4. Issue, spec or plan? Qwen4 on SpecGraph
+
+### #198 (2026-12-10)
+
+| Instructions | Hidden tests | Time | Size of change |
+|---|---|---|---|
+| Issue only | 6/7 | 35 min | 405 lines |
+| Issue + spec | **7/7** | **31 min** | **211 lines** |
+| Issue + spec + plan | 7/7 (not a clean result, see below) | 40 min | 497 lines |
+
+The miss: the same options in a different order should give the same result. Only the spec said so.
+
+The model's folder was linked to the full repository, so the real fix was technically within reach. The chat histories of
+these three runs show no command or file read that reached it. The histories of #190 and #210 weren't found, so those two
+can't be checked.
+
+**The third run isn't clean.** Near the end it opened the log with the earlier runs' grades. That showed it the hidden tests'
+names and the one the first run had failed, and it edited its main file again afterwards. It didn't see the tests' code. The
+#240 runs show no reads outside their own folder.
+
+### #240 (2026-12-18)
+
+Same three kinds of instructions, 50-minute limit. Each run works in an isolated copy without the real fix.
+
+| Instructions | Hidden tests | Time | First code edit | What it delivered |
+|---|---|---|---|---|
+| Issue only | Failed | 50 min (cut off) | never | No changes |
+| Issue + spec | **All passed** | 50 min (cut off) | after 46 min | Working feature, but its own new test file is broken |
+| Issue + spec + plan | Failed | 41 min (ended by itself) | after 9 min | 2 files, doesn't compile |
+
+- **Issue only:** 131 file reads and 53 searches, and not one edit.
+- **With the spec:** it wrote the whole feature in the last 4 minutes. The new test file contains the model's own notes
+  instead of finished code, so the project's test suite fails until that file is fixed or deleted. The grader removes the
+  model's tests before running the hidden ones, which is why they still pass.
+- **With the plan:** it wrote the main file but never connected it to the program, never tried to compile it, and stopped in
+  the middle of a long stretch of thinking.
+
+**Read this with care:** the spec and plan were written after seeing the real fix, and some hidden tests check details that
+only the spec gives. One run each.
+
+## 5. Other SpecGraph jobs, Qwen4 (2026-12-10)
+
+| Job | Instructions | Result | Time |
+|---|---|---|---|
+| #190 | Symptom and expected behaviour | Passed, with the same fix as the real one | 2 min 52 s |
+| #210 | Behaviour and exact names, with the project's full guide (about 24K tokens) | Passed | 19 min 21 s |
+| #210 | Same, with a short guide (about 350 tokens) | Passed, but was still writing extra tests at the limit | 50 min |
+
+## 6. Which coding tool? Qwen4 on the PDF job (2026-12-07)
+
+Before any change, 9 of 13 tests pass. These runs used the default high effort.
+
+| Tool | Context | Result |
+|---|---|---|
+| Pi | 64K | No files changed, 9/13 |
+| Claude Code | 64K | No files changed, 9/13; stopped with an error after 8 min |
+| Claude Code | 128K | No files changed, 9/13; only read files for 50 min |
+| mini-swe-agent | not recorded | Changed 2 files, doesn't compile, 30 min |
+| **Qwen Code 0.29.6** | 128K | **Changed 4 files, 11/13, broke nothing, 44 min** |
+
+## 7. September models on the real PDF job (2026-09-24)
+
+| Model | Tool and edit style | Result |
+|---|---|---|
+| gpt-oss:20b | Pi | Changed 1 file, doesn't compile, 3 min |
+| gpt-oss:20b, one scenario only | Pi | Right files, doesn't compile, 3.5 min; said it couldn't finish |
+| gpt-oss:20b | aider, `diff` | No changes, stuck in a loop |
+| gpt-oss:20b | aider, `whole` | 3 files, compiles, **4/13: broke 6 tests that used to pass** |
+| Qwen3.8-27B | Pi | No changes in 50 min |
+| Qwen3.8-27B IQ3_S | aider, `architect` | No changes; part of the input was silently dropped |
+| qwen2.5-coder:14b | aider, `whole` | 2 files, compiles, 9/13; part of the input was silently dropped |
+| **qwen2.5-coder:14b** | **aider, `architect`** | **2 files, +15/-1 lines, compiles, 9/13. Broke nothing, fixed nothing** |
+| qwen2.5-coder:14b on Vulkan | aider, `architect` | 3 files, doesn't compile |
+| granite4.1:8b | aider, `whole` | No usable edit |
+
+### On rented graphics cards
+
+| Card | Model | Result |
+|---|---|---|
+| RTX A6000, 48 GB | Qwen3.6-35B-A3B Q4_K_XL | No changes, 11 min. One-scenario version: no changes, 4 min |
+| RTX A6000, 48 GB | Qwen3.8-27B Q8_0 | Never graded: the rented machine went offline |
+| RTX 5090, 32 GB | Qwen3.8-27B Q6_K_XL | No changes in 40 min |
+
+Total spent on rentals: $1.36. **Decision: don't buy a bigger card for this.** These runs all used Pi, which later turned out
+to be part of the problem, so they don't prove that the models can't do the work.
+
+## 8. Practice job in Go (2026-09-23 and 09-24)
+
+An invented job with several parts: fix a race, add expiry, add a method, change an interface. All at 64K context.
+
+| Model | Tool | Time | Result |
+|---|---|---|---|
+| **gpt-oss:20b** | Pi | **85 s** | All correct |
+| gpt-oss:20b | DeepSeek Harness | 194 s | All correct |
+| Qwen3.8-27B IQ3_S | Pi | 370 s | All correct, and wrote its own tests |
+| Qwen3.6-35B-A3B IQ3_S | Pi | 69 s | Crashes in one case it said was safe |
+| gemma4:12b | Pi | 393 s | Did only half the job |
+
+**A practice job doesn't predict real work.** gpt-oss:20b won here and failed the real job.
+
+A smaller test, fixing one broken Go test with DeepSeek Harness: gpt-oss:20b 16 to 17 s, Qwen3.6-35B-A3B 48 s, Qwen3.8-27B 198 s.
