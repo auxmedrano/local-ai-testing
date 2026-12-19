@@ -21,3 +21,25 @@ context, medium thinking, the same instructions and a 10-minute limit. I also re
 - Each model kept the same temporary Hermes folder for its 12 tasks, so a script left by one round was still there in the next.
   Muse Glimmer ran into this twice and still got the right totals.
 - Muse Glimmer wrote at 41 tokens per second here.
+
+# Web search and long conversations in Hermes (2026-12-19)
+
+Same two models, this time in the real Hermes 1.0.2 install. Each test ran once per model, graded by a script.
+
+| Test | gpt-oss:20b | Muse Glimmer 1.5, 3-bit |
+|---|---|---|
+| Web search: newest Python, Node.js LTS and PostgreSQL, with the page address | 3 of 3, average 9 s | 3 of 3, average 24 s |
+| Long conversation, 16 messages | 16 of 16, 2 min 14 s in total | 16 of 16, 3 min 53 s in total |
+| Pause while Hermes shortened the conversation | 8 s | 49 s |
+
+**How the long conversation worked:** three facts, then a correction to one of them, then 12 files of about 34,000 characters to
+read, then recall the facts and save them to a file. The log shows that Hermes shortened each conversation once, at about 60,000 tokens.
+
+**Limits**
+- One run per model, so this shows that both work, not which one is better.
+- Hermes is set to protect the first messages when it shortens a chat, and the facts were in those messages. Facts given in the
+  middle of a long chat were not tested.
+- The web answers were checked against endoflife.date. The page addresses were not opened to confirm them.
+- A first attempt was discarded: Hermes rejected every message before it reached a model. It worked after removing the
+  `--source test` option from the script.
+- Starting Hermes by itself after a PC restart was not tested.

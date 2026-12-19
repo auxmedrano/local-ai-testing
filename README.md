@@ -59,3 +59,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
 | 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; everyday tasks in Hermes; MacBook guide |
+| 2026-12-19 | Web search and long conversations in Hermes, gpt-oss against Muse Glimmer 1.5 |
