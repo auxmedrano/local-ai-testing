@@ -10,6 +10,7 @@ is to compare future models and setups against these results.
 | [models.md](models.md) | Every model and version tried, how it ran, and the verdict |
 | [coding-tests.md](coding-tests.md) | Coding jobs: results by model, tool, settings and type of instructions |
 | [landing-page-test.md](landing-page-test.md) | The same web page built by each model, with and without planning |
+| [hermes-test.md](hermes-test.md) | Everyday tasks in Hermes: gpt-oss against Muse Glimmer 1.5 |
 | [speed.md](speed.md) | Tokens per second, memory use, and engine comparisons |
 | [how-we-test.md](how-we-test.md) | The method, the current settings, mistakes to avoid, and a template for new tests |
 | [mac-setup.md](mac-setup.md) | Guide to run Qwen4 on the MacBook |
@@ -33,6 +34,7 @@ is to compare future models and setups against these results.
 8. **Qwen4 struggles with medium-sized changes.** On #240 it spent most of its 50 minutes reading and thinking, and none of
    its three runs delivered finished work. Haiku, with the same spec, did, so the job itself wasn't the problem.
 9. **For web page design, Qwen3.8-27B looks better** than Qwen4, which is faster but more generic.
+10. **In Hermes, Muse Glimmer 1.5 was more reliable than gpt-oss:20b, and about half as fast:** 12 of 12 everyday tasks against 10 of 12.
 
 Most results are **one run each**, so treat small differences as hints.
 
@@ -56,4 +58,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-07 | Qwen4 on Strata with four different coding tools |
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
-| 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; MacBook guide |
+| 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; everyday tasks in Hermes; MacBook guide |
