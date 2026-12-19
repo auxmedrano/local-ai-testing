@@ -117,6 +117,18 @@ Same three kinds of instructions, 50-minute limit. Each run works in an isolated
 - **With the plan:** it wrote the main file but never connected it to the program, never tried to compile it, and stopped in
   the middle of a long stretch of thinking.
 
+**Haiku 5.5 on the same job, with the issue + spec:**
+
+| | Qwen4 | Haiku 5.5 |
+|---|---|---|
+| Hidden tests | All passed | All passed |
+| Project's full test suite, with the model's own tests | Fails (its test file is broken) | Passes |
+| Time | 50 min (cut off) | **3 min 25 s** |
+| Cost | free | $0.12 |
+
+Haiku ran in Claude Code with its default effort and none of my personal settings, in an isolated copy kept away from earlier
+grades. Its log shows no web use and no attempt to find the real fix. It changed 8 files, 3 of them new test files.
+
 **Read this with care:** the spec and plan were written after seeing the real fix, and some hidden tests check details that
 only the spec gives. One run each.
 

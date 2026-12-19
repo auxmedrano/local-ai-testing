@@ -19,7 +19,7 @@ is to compare future models and setups against these results.
 1. **Best local setup for coding:** Qwen4-35B-A3B Compact on Strata with Qwen Code, low thinking effort and a thinking
    limit. It solved 3 of 5 real jobs and nearly solved the other 2.
 2. **Haiku 5.5 is still well ahead:** 5 of 5 on the same jobs, in 29 to 101 seconds each, for about $0.20 in total. Qwen4
-   took 11 to 50 minutes each, for free.
+   took 11 to 50 minutes each, for free. Haiku also finished SpecGraph #240 in 3 min 25 s for $0.12.
 3. **A written spec helps.** Haiku went from 2 of 5 to 5 of 5. Qwen4 went from 6 of 7 to 7 of 7 checks. The spec supplies the
    small details a model otherwise guesses wrong. On SpecGraph #240, Qwen4 passed the hidden tests only with the spec.
 4. **A step-by-step plan on top of the spec hasn't helped.** On one job it was slower, and on another the result didn't
@@ -30,7 +30,7 @@ is to compare future models and setups against these results.
 6. **More thinking can hurt.** On high effort, Qwen4 filled its memory with thinking and ran out of time.
 7. **A bigger graphics card didn't fix the September models.** They changed no files on 16, 32 or 48 GB cards.
 8. **Qwen4 struggles with medium-sized changes.** On #240 it spent most of its 50 minutes reading and thinking, and none of
-   its three runs delivered finished work.
+   its three runs delivered finished work. Haiku, with the same spec, did, so the job itself wasn't the problem.
 9. **For web page design, Qwen3.8-27B looks better** than Qwen4, which is faster but more generic.
 
 Most results are **one run each**, so treat small differences as hints.
@@ -55,4 +55,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-07 | Qwen4 on Strata with four different coding tools |
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
-| 2026-12-18 | SpecGraph #240 with three kinds of instructions; MacBook guide |
+| 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku; MacBook guide |
