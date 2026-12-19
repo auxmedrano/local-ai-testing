@@ -15,7 +15,7 @@ Unless noted, every result is **one run**.
 | Bank file (`4e2f78a`) | Villaflores, Java | Unusual names must not block the file | 67 |
 | PDF (`812b0a9`) | Villaflores, Java | Correct totals and labels on statements | 13 (4 fail before any change) |
 | #190 (`c153642`) | SpecGraph, Go | One-line fix | 1 |
-| #210 (`fd8f0e4`) | SpecGraph, Go | Respect a setting in 7 places | not recorded |
+| #210 (`fd8f0e4`) | SpecGraph, Go | Respect a setting in 7 places | 4 |
 | #198 (`796640b`) | SpecGraph, Go | Let an option be given several times | 7 |
 | #240 (`2268ab6`) | SpecGraph, Go | Warn when a rule finds nothing in its files | 8 new tests, plus 1 new case in an existing one |
 
@@ -198,3 +198,36 @@ An invented job with several parts: fix a race, add expiry, add a method, change
 **A practice job doesn't predict real work.** gpt-oss:20b won here and failed the real job.
 
 A smaller test, fixing one broken Go test with DeepSeek Harness: gpt-oss:20b 16 to 17 s, Qwen3.6-35B-A3B 48 s, Qwen3.8-27B 198 s.
+
+## 9. Muse Glimmer 1.5 on seven more jobs (2026-12-19)
+
+Muse Glimmer 1.5 (UD-Q3_K_XL) on llama.cpp b13494 with Vulkan, Qwen Code, 120K context, high thinking with an 8,000 limit per
+reply, 50-minute limit, spec as instructions. One run per job. Qwen4 and Haiku are the earlier results from sections 2, 4 and 5.
+
+| Job | Muse Glimmer 1.5 | Qwen4 | Haiku 5.5 |
+|---|---|---|---|
+| Gym | **24/24**, 3 min 44 s | 24/24, 25 min | 24/24, 44 s |
+| Rates | **7/7**, 6 min 18 s | 7/7, 18 min | 7/7, 60 s |
+| Insurance | **20/20**, 4 min 25 s | 20/20, 29 min | 20/20, 29 s |
+| Bank file | **67/67**, 5 min 39 s | 65/67, 11 min | 67/67, 75 s |
+| PDF | **13/13**, 9 min 59 s | 12/13, 50 min | 13/13, 101 s |
+| #198, issue + spec | **All passed**, 12 min 41 s | 7/7, 31 min | not run |
+| #210 | **All passed**, 15 min 6 s | Passed, 19 min 21 s | not run |
+| **Cost** | free | free | about $0.20 for the five it ran |
+
+- **All seven finished by themselves**, compile, and left the existing tests alone. The five Villaflores jobs took 30 minutes
+  in total, against 133 for Qwen4.
+- On #198 and #210 the project's full test suite passes too, including the tests Muse wrote.
+- On the bank file, Muse reported that one existing test now fails because it checks the old rule. It left the test alone, as
+  told. The real change updated that test.
+- **Speed over the 7 jobs:** 39 tokens per second writing and about 1,000 reading. 196 requests, 94,000 tokens written.
+
+**Checks before the run:** for all seven jobs, the hidden tests fail on the old code and pass with the real fix.
+**Checks after:** the saved chats show no web use and no attempt to find the real fix. Each job ran in an isolated one-commit copy.
+
+**What could be wrong with this result**
+- One run per job.
+- The specs are detailed and were written after each bug had been studied. A plain bug report would be harder.
+- For Villaflores only the hidden tests ran, not the project's full test suite.
+- Qwen4 ran the Villaflores jobs in a folder linked to the full project, and Muse in an isolated copy.
+- Qwen4 ran on low thinking and Muse on high. Each had the settings that had worked for it.

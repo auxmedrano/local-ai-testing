@@ -17,11 +17,11 @@ is to compare future models and setups against these results.
 
 ## Main findings so far
 
-1. **Best local model for coding so far: Muse Glimmer 1.5 (3-bit)** on llama.cpp with Qwen Code. It finished SpecGraph #240,
-   which Qwen4 couldn't, in 15 min 32 s. Only two jobs tested so far, one run each. Qwen4-35B-A3B is faster at writing and has
-   more tests behind it: 3 of 5 real jobs solved, and the other 2 nearly.
-2. **Haiku 5.5 is still well ahead:** 5 of 5 on the same jobs, in 29 to 101 seconds each, for about $0.20 in total. Qwen4
-   took 11 to 50 minutes each, for free. Haiku also finished SpecGraph #240 in 3 min 25 s for $0.12.
+1. **Best local model for coding so far: Muse Glimmer 1.5 (3-bit)** on llama.cpp with Qwen Code. It passed all
+   9 real jobs it was given, one run each, in 2 to 16 minutes per job. On the five Villaflores jobs Qwen4-35B-A3B solved 3 and
+   nearly solved the other 2, and took about 4 times as long in total.
+2. **Haiku 5.5 is still much faster:** 5 of 5 on the Villaflores jobs, in 29 to 101 seconds each, for about $0.20 in total.
+   Muse Glimmer also got 5 of 5, in 4 to 10 minutes each, for free. Qwen4 took 11 to 50 minutes each. Haiku also finished SpecGraph #240 in 3 min 25 s for $0.12.
 3. **A written spec helps.** Haiku went from 2 of 5 to 5 of 5. Qwen4 went from 6 of 7 to 7 of 7 checks. The spec supplies the
    small details a model otherwise guesses wrong. On SpecGraph #240, Qwen4 passed the hidden tests only with the spec.
 4. **A step-by-step plan on top of the spec hasn't helped.** On one job it was slower, and on another the result didn't
@@ -59,4 +59,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
 | 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; everyday tasks in Hermes; MacBook guide |
-| 2026-12-19 | Web search and long conversations in Hermes, gpt-oss against Muse Glimmer 1.5 |
+| 2026-12-19 | Web search and long conversations in Hermes, gpt-oss against Muse Glimmer 1.5; Muse Glimmer on 7 more coding jobs |
