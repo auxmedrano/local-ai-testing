@@ -237,15 +237,15 @@ reply, 50-minute limit, spec as instructions. One run per job. Qwen4 and Haiku a
 Does Muse Glimmer depend on Qwen Code? Same model, server settings, instructions, graders and 50-minute limit as section 9. Every
 tool had 120K of context, up to 32K tokens per reply, private settings and no web tools. One run per job and tool.
 
-| Job | Qwen Code 0.29.6 | Pi 0.85.1 | OpenCode 1.18.30 | Claude Code 2.1.353 |
-|---|---|---|---|---|
-| PDF | 13/13, 9 min 59 s | 13/13, 9 min 45 s | 13/13, 8 min 4 s | 13/13, 12 min 32 s |
-| #198, issue + spec | All passed, 12 min 41 s | All passed, 9 min 11 s | All passed, 9 min 55 s | All passed, 12 min 28 s |
-| Bank file | 67/67, 5 min 39 s | 67/67, 6 min 10 s | 67/67, 5 min 49 s | 67/67, 6 min 8 s |
-| **Total time** | 28 min 19 s | 25 min 6 s | 23 min 48 s | 31 min 8 s |
-| Tokens written | not split out | 48,000 | 43,000 | 58,000 |
+| Job | Qwen Code 0.29.6 | Pi 0.85.1 | OpenCode 1.18.30 | Claude Code 2.1.353 | DeepSeek Harness 0.3.0-rc.4 |
+|---|---|---|---|---|---|
+| PDF | 13/13, 9 min 59 s | 13/13, 9 min 45 s | 13/13, 8 min 4 s | 13/13, 12 min 32 s | 13/13, 10 min 10 s |
+| #198, issue + spec | All passed, 12 min 41 s | All passed, 9 min 11 s | All passed, 9 min 55 s | All passed, 12 min 28 s | All passed, 7 min 27 s |
+| Bank file | 67/67, 5 min 39 s | 67/67, 6 min 10 s | 67/67, 5 min 49 s | 67/67, 6 min 8 s | 67/67, 6 min 23 s |
+| **Total time** | 28 min 19 s | 25 min 6 s | 23 min 48 s | 31 min 8 s | 24 min 0 s |
+| Tokens written | not split out | 48,000 | 43,000 | 58,000 | 41,000 |
 
-- **All 12 passed**, and no run changed an existing test. On #198 the project's full test suite passes too.
+- **All 15 passed**, and no run changed an existing test. On #198 the project's full test suite passes too.
 - **Claude Code was the slowest here** and made the model write the most. With one run each, the gaps between tools are small
   enough to be luck.
 - **Qwen4 had changed nothing on the PDF job with Pi and Claude Code** (section 6). Those runs used other settings (in some a
@@ -256,6 +256,12 @@ tool had 120K of context, up to 32K tokens per reply, private settings and no we
 - Claude Code talks to llama.cpp directly through its Anthropic-style address (`ANTHROPIC_BASE_URL`). Everything ran on the PC.
 - OpenCode downloads npm packages into its settings folder on first use and freezes meanwhile. Making that folder read-only
   stopped it, and OpenCode still worked.
+- DeepSeek Harness needs one setting changed for a 120K model. It keeps 65,536 tokens free by default, on top of the 32K reserved
+  for the reply, so it starts summarizing the conversation at about 22K. A first try, on the older 0.1.7-rc.1 with that default,
+  summarized over and over, read the same files again and failed the PDF job at the 50-minute limit. It was stopped during the
+  second job and isn't in the table. With `compaction-basic` set to `headroomTokens: 8192`, summaries start at about 80K. The
+  version changed at the same time, but the server log shows the early summaries were what used up the time.
+- DeepSeek Harness 0.3.0 needs Node 24.22.3 or newer.
 
 **What could be wrong with this result:** one run each, only three jobs, and detailed instructions. The Qwen Code runs were done
-a few hours earlier.
+a few hours earlier, and the DeepSeek Harness runs a few hours later.

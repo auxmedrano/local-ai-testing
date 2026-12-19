@@ -28,7 +28,7 @@ is to compare future models and setups against these results.
    compile. That is two jobs, one run each, and one of those runs
    had seen earlier grades (see coding-tests.md).
 5. **The tool mattered a lot for Qwen4, but not for Muse Glimmer.** Qwen4 changed nothing with Pi or Claude Code, and made real
-   progress with Qwen Code. Muse Glimmer passed the same three jobs with Qwen Code, Pi, OpenCode and Claude Code.
+   progress with Qwen Code. Muse Glimmer passed the same three jobs with Qwen Code, Pi, OpenCode, Claude Code and DeepSeek Harness.
 6. **More thinking can hurt.** On high effort, Qwen4 filled its memory with thinking and ran out of time.
 7. **A bigger graphics card didn't fix the September models.** They changed no files on 16, 32 or 48 GB cards.
 8. **Qwen4 struggles with medium-sized changes.** On #240 it spent most of its 50 minutes reading and thinking, and none of
