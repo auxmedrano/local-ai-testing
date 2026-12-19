@@ -32,3 +32,13 @@ A model often comes in several compressed versions (Q3, IQ3, Q4...). Smaller num
 | Qwen2.5-Coder-32B, Devstral-Small-2-24B, Codestral-22B | Too big for the PC's card without heavy compression |
 | Inkling 2 Mini (26.4B) | Not decided yet. Mixed reviews: some people report loops, and reading without editing. No results found for 16 GB cards |
 | Training Qwen4 at home (Unsloth) | Unproven on this card, and it doesn't address the problems we saw |
+
+## Removed from the PC (2026-12-19)
+
+Deleted to free disk space. The results above stay valid, but these need a new download to run again:
+
+- Qwen4-35B-A3B (Strata), after Muse Glimmer 1.5 did better on the coding jobs
+- Every Qwen3.8-27B version, including the one that made the best-looking landing page
+- Both Qwen3.6 models (27B and 35B-A3B), granite4.1:8b and deepseek-r1:14b
+
+**Still installed:** Muse Glimmer 1.5, gpt-oss:20b, gemma4, gemma4:12b, qwen2.5-coder:14b, qwen3:14b and qwen3.5:9b.
