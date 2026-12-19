@@ -16,8 +16,9 @@ is to compare future models and setups against these results.
 
 ## Main findings so far
 
-1. **Best local setup for coding:** Qwen4-35B-A3B Compact on Strata with Qwen Code, low thinking effort and a thinking
-   limit. It solved 3 of 5 real jobs and nearly solved the other 2.
+1. **Best local model for coding so far: Muse Glimmer 1.5 (3-bit)** on llama.cpp with Qwen Code. It finished SpecGraph #240,
+   which Qwen4 couldn't, in 15 min 32 s. Only two jobs tested so far, one run each. Qwen4-35B-A3B is faster at writing and has
+   more tests behind it: 3 of 5 real jobs solved, and the other 2 nearly.
 2. **Haiku 5.5 is still well ahead:** 5 of 5 on the same jobs, in 29 to 101 seconds each, for about $0.20 in total. Qwen4
    took 11 to 50 minutes each, for free. Haiku also finished SpecGraph #240 in 3 min 25 s for $0.12.
 3. **A written spec helps.** Haiku went from 2 of 5 to 5 of 5. Qwen4 went from 6 of 7 to 7 of 7 checks. The spec supplies the
@@ -55,4 +56,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-07 | Qwen4 on Strata with four different coding tools |
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
-| 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku; MacBook guide |
+| 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; MacBook guide |

@@ -129,14 +129,19 @@ Same three kinds of instructions, 50-minute limit. Each run works in an isolated
 Haiku ran in Claude Code with its default effort and none of my personal settings, in an isolated copy kept away from earlier
 grades. Its log shows no web use and no attempt to find the real fix. It changed 8 files, 3 of them new test files.
 
+**Muse Glimmer 1.5 on the same job, with the issue + spec:** all hidden tests passed, and so did the project's full suite with
+the model's own tests. It finished by itself in **15 min 32 s**, for free, and also changed 8 files, 3 of them new tests.
+It used Qwen Code, like Qwen4, with high thinking and the same 8,000 limit per reply. Haiku was about 4.5 times faster.
+
 **Read this with care:** the spec and plan were written after seeing the real fix, and some hidden tests check details that
 only the spec gives. One run each.
 
-## 5. Other SpecGraph jobs, Qwen4 (2026-12-10)
+## 5. Other SpecGraph jobs (Qwen4 on 2026-12-10, Muse Glimmer on 2026-12-18)
 
 | Job | Instructions | Result | Time |
 |---|---|---|---|
 | #190 | Symptom and expected behaviour | Passed, with the same fix as the real one | 2 min 52 s |
+| #190, **Muse Glimmer 1.5** | Same, with corrected folder paths | Passed, same fix, plus its own working test | 2 min 23 s |
 | #210 | Behaviour and exact names, with the project's full guide (about 24K tokens) | Passed | 19 min 21 s |
 | #210 | Same, with a short guide (about 350 tokens) | Passed, but was still writing extra tests at the limit | 50 min |
 

@@ -55,3 +55,17 @@ The RTX 5090 was only 24 to 31% busy. Ollama seemed to be holding it back, but n
 ## MacBook Pro M5, 24 GB
 
 Not measured yet. See [mac-setup.md](mac-setup.md).
+
+## Muse Glimmer 1.5 30B on the PC (2026-12-18)
+
+File: unsloth UD-Q3_K_XL, 13.4 GB. llama.cpp b13494 with Vulkan, every layer on the card, 120K context, no image support loaded.
+
+| Measure | Result |
+|---|---|
+| Writing, short prompt | 41.0 tokens per second |
+| Writing, after a 54K-token prompt | 39.3 tokens per second |
+| Reading, 54K-token prompt | 1,086 tokens per second |
+| Card memory | 15.4 of 17.1 GB |
+
+Server options: `-ngl 999 --fit off -c 120000 -np 1 -fa on --no-mmproj --jinja --temp 1.0 --top-p 0.95 --top-k 64
+--reasoning-effort high --reasoning-budget 8000`. Its optional speed-up model (1.9 GB) hasn't been tried.

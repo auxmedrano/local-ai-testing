@@ -6,7 +6,8 @@ A model often comes in several compressed versions (Q3, IQ3, Q4...). Smaller num
 
 | Model | Version | Size | Ran with | Verdict |
 |---|---|---|---|---|
-| **Qwen4-35B-A3B** | Strata Compact (q4-lite) | 11 GB on the card + 20 GB off it | Strata | **Best local model for coding so far.** Fast. Plain-looking web pages |
+| **Muse Glimmer 1.5** (30B, Meta) | unsloth UD-Q3_K_XL | 13.4 GB | llama.cpp b13494, Vulkan | **Best local coding result so far:** finished #190 and #240. Two jobs only |
+| **Qwen4-35B-A3B** | Strata Compact (q4-lite) | 11 GB on the card + 20 GB off it | Strata | Fastest at writing. Good on small jobs, struggles with medium-sized ones. Plain-looking web pages |
 | **Haiku 5.5** (cloud) | n/a | n/a | Claude Code | Best results and fastest. Used as the reference |
 | Qwen3.8-27B | unsloth Q3_K_L | 14 GB | Ollama | Best-looking landing page, slow. Splits to the CPU at 64K context |
 | Qwen3.8-27B | ISTA-DASLab GSQ-RCO IQ3_S | 12 GB | Ollama, llama.cpp | Fits at 64K context. Careful and correct on a practice job; changed nothing on the real one |
