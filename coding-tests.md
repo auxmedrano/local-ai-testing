@@ -305,3 +305,46 @@ chose to change the name, because that folder is disposable. The request didn't 
 **What could be wrong with this result:** two jobs and one run each. The PDF job was easier to plan than it looks, because the project's
 own notes already described the causes and both models found them. Both projects are well documented. This doesn't show how either model
 plans in a project without notes, or for a new feature with many open decisions.
+
+## 12. Harder planning: a new feature with open decisions (2026-12-19)
+
+Section 11 left harder planning untested. This job is a real SpecGraph feature that the project's notes don't explain (commit `9fe6ee6`).
+Each model got only this request:
+
+> Sometimes I want to leave some folders out of the index for one run only, without editing `specgraph.yaml`. Something like
+> `specgraph index --exclude 'drafts/**'`. Anyone who uses that index later should be able to tell from `specgraph status` that
+> something was left out.
+
+Each model wrote two separate plans, and both models built from every plan. The 18 hidden checks run the finished program from
+outside, so any design can pass. The old version passes 1 of 18 and the real feature passes all 18. A copy broken on purpose, so that the index
+always looked out of date, failed the two checks meant to catch that.
+
+**Hidden checks passed, out of 18**
+
+| Plan by | Built by | Round 1 | Build time | Round 2 | Build time |
+|---|---|---|---|---|---|
+| Haiku | Haiku | 15 | 3 min 49 s | 16 | 4 min 54 s |
+| Haiku | Muse | 14 | 15 min 23 s | 16 | 24 min 33 s |
+| Muse | Haiku | 15 | 2 min 24 s | 15 | 3 min 27 s |
+| Muse | Muse | 15 | 19 min 48 s | 15 | 21 min 47 s |
+
+**The plans**, scored on a checklist written beforehand, by a reviewer (Codex) that didn't know who wrote them:
+
+| | Muse Glimmer 1.5 | Haiku 5.5 |
+|---|---|---|
+| Round 1 | 7.5 of 10 | **8.5 of 10** |
+| Round 2 | 8 of 10 | **8.5 of 10** |
+| Time to plan | 9 min 55 s and 10 min 17 s | 1 min 13 s and 2 min 35 s |
+
+- **All four plans saw the main trap:** the check for an out-of-date index must use the same exclusions, or it complains forever.
+- **The plan mattered more than the builder.** In each round, both builds from the same plan shared most or all of their failures.
+- **Muse's plans never said what happens when a pattern matches nothing.** All four builds from them accept a mistyped folder without a warning.
+- **Haiku's plans covered that, but added problems of their own.** The first made it an error, which also rejected a plain folder name such as
+  `drafts`. In both rounds, an excluded folder that can't be read stops the run.
+- **No build passed everything.** All eight leave files behind after rejecting a bad pattern used with `--against`. Only Haiku's second plan
+  asked to check the pattern before opening the index, which is early enough without `--against` but not with it.
+- **Haiku was about 5 times as fast** from request to finished code: 12 min 31 s for both rounds against 61 min 47 s, for about
+  $0.57 at list prices.
+
+**What could be wrong with this result:** one job and two rounds, so a difference of one check or one point is only a hint. Muse ran on high
+effort. Haiku ran on Claude Code's default, because no level was set, so it may do better on high. Section 11 used the same settings.
