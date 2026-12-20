@@ -13,6 +13,7 @@ is to compare future models and setups against these results.
 | [hermes-test.md](hermes-test.md) | Everyday tasks in Hermes: gpt-oss against Muse Glimmer 1.5 |
 | [speed.md](speed.md) | Tokens per second, memory use, and engine comparisons |
 | [how-we-test.md](how-we-test.md) | The method, the current settings, mistakes to avoid, and a template for new tests |
+| [muse-cheat-sheet.md](muse-cheat-sheet.md) | Commands to run Muse Glimmer 1.5 with each coding tool and with Hermes |
 | [mac-setup.md](mac-setup.md) | Guide to run Qwen4 on the MacBook |
 
 ## Main findings so far
