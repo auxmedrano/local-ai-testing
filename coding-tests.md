@@ -265,3 +265,43 @@ tool had 120K of context, up to 32K tokens per reply, private settings and no we
 
 **What could be wrong with this result:** one run each, only three jobs, and detailed instructions. The Qwen Code runs were done
 a few hours earlier, and the DeepSeek Harness runs a few hours later.
+
+## 11. Can a local model plan? Muse Glimmer 1.5 against Haiku 5.5 (2026-12-19)
+
+Most earlier jobs came with detailed instructions, so most of the planning was already done. Here each model got only a two or three sentence
+request, wrote a plan without changing code, and then a fresh session built from that plan. The plans were also swapped. Both models used
+Claude Code 2.1.353. The hidden tests were changed to check behavior, not wording or names the request never mentioned; they failed on
+the old code and passed with the real fix.
+
+**Hidden tests: the same result whoever planned or built**
+
+| Plan by | Built by | #198 (18 checks) | Build time | PDF (13 tests) | Build time |
+|---|---|---|---|---|---|
+| Haiku | Haiku | 17 | 1 min 43 s | 13 | 3 min 20 s |
+| Muse | Muse | 17 | 7 min 3 s | 13 | 18 min 10 s |
+| Haiku | Muse | 17 | 7 min 20 s | 13 | 10 min 48 s |
+| Muse | Haiku | 17 | 1 min 45 s | 13 | 3 min 27 s |
+
+All four #198 builds missed the same check: a single `--against` should keep its old scratch folder name. Both plans noticed this and
+chose to change the name, because that folder is disposable. The request didn't mention it.
+
+**The plans**, scored on a checklist written beforehand, by a reviewer (Codex) that didn't know who wrote them:
+
+| | Muse Glimmer 1.5 | Haiku 5.5 |
+|---|---|---|
+| #198 | **7.5 of 9** | 5.5 of 9 |
+| PDF | 7.5 of 9 | **9 of 9** |
+| Total | 15 of 18 | 14.5 of 18 |
+| Time to plan both | 18 min 57 s | 3 min 13 s |
+
+- **#198: Muse's plan was better.** It saw that the new flag type would make every `clean` command fail, and said how to avoid it.
+  Haiku's plan missed that, but both builders found it while building.
+- **PDF: Haiku's plan was better.** It added a line explaining why the table and the total differ. Muse's plan left them different without
+  explaining it on the page, and wrongly said the PDF text couldn't be read in tests with the libraries already there. The hidden tests
+  don't check for that line.
+- **Haiku was about 5 times as fast** from request to finished code (8 min 16 s against 44 min 10 s for both jobs), for about
+  $0.33 at list prices.
+
+**What could be wrong with this result:** two jobs and one run each. The PDF job was easier to plan than it looks, because the project's
+own notes already described the causes and both models found them. Both projects are well documented. This doesn't show how either model
+plans in a project without notes, or for a new feature with many open decisions.

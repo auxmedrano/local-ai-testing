@@ -35,6 +35,8 @@ is to compare future models and setups against these results.
    its three runs delivered finished work. Haiku, with the same spec, did, so the job itself wasn't the problem.
 9. **For web page design, Qwen3.8-27B looks better** than Qwen4, which is faster but more generic.
 10. **In Hermes, Muse Glimmer 1.5 was more reliable than gpt-oss:20b, and about half as fast:** 12 of 12 everyday tasks against 10 of 12.
+11. **Muse Glimmer 1.5 planned about as well as Haiku on two jobs with short requests,** but took about 5 times as long
+   ([coding-tests.md](coding-tests.md), section 11). Both projects were well documented, so harder planning is still untested.
 
 Most results are **one run each**, so treat small differences as hints.
 
@@ -59,4 +61,4 @@ Most results are **one run each**, so treat small differences as hints.
 | 2026-12-08 | Qwen4 settings, Haiku comparison, spec against plain bug report, Qwen4 landing pages |
 | 2026-12-10 | Qwen4 on SpecGraph: #190, #210, and #198 with three kinds of instructions |
 | 2026-12-18 | SpecGraph #240 with three kinds of instructions, then with Haiku and Muse Glimmer 1.5; everyday tasks in Hermes; MacBook guide |
-| 2026-12-19 | Web search and long conversations in Hermes, gpt-oss against Muse Glimmer 1.5; Muse Glimmer on 7 more coding jobs, then on 3 of them with other coding tools |
+| 2026-12-19 | Web search and long conversations in Hermes, gpt-oss against Muse Glimmer 1.5; Muse Glimmer on 7 more coding jobs, then on 3 of them with other coding tools; planning from short requests, Muse Glimmer against Haiku |
