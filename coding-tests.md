@@ -347,4 +347,24 @@ always looked out of date, failed the two checks meant to catch that.
   $0.57 at list prices.
 
 **What could be wrong with this result:** one job and two rounds, so a difference of one check or one point is only a hint. Muse ran on high
-effort. Haiku ran on Claude Code's default, because no level was set, so it may do better on high. Section 11 used the same settings.
+effort and Haiku on medium, which is what Claude Code sends when no level is set. Section 11 used the same settings. Haiku on high is below.
+
+### Haiku again, on high effort
+
+Same request, rules and checks, with two new plans, each built by Haiku. All six plans were then scored together, again without names. The four
+earlier plans got exactly the same scores as the first time.
+
+| | Haiku, medium | Haiku, high | Muse Glimmer 1.5, high |
+|---|---|---|---|
+| Plan scores | 8.5 and 8.5 | **9.5 and 8.5** | 7.5 and 8 |
+| Checks passed, building from its own plan | 15 and 16 | 15 and 16 | 15 and 15 |
+| Time, both rounds | **12 min 31 s** | 16 min 43 s | 61 min 47 s |
+| Cost at list prices | $0.57 | $0.93 | free |
+
+- **High effort didn't produce better programs here.** It took about a third longer and cost about 60% more.
+- **The best-scored plan had a mistake the checklist didn't cover.** It claimed that a plain folder name such as `drafts` can't match a folder, so
+  its build leaves nothing out for that name. It does say that nothing matched.
+- **The same two checks failed in every Haiku build from a Haiku plan,** on both levels: the files left behind with `--against`, and the folder that
+  can't be read.
+- **Grader fix:** the second build reports "0 documents" when nothing matches, and the grader didn't count that as a warning, although it
+  accepted "0 files". After the fix, that build went from 15 to 16. The eight earlier builds were graded again and didn't change.

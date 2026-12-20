@@ -39,6 +39,7 @@ is to compare future models and setups against these results.
    ([coding-tests.md](coding-tests.md), section 11).
 12. **On a harder planning job, Haiku's plans were slightly better:** 17 of 20 against 15.5 of 20 in blind scoring. The finished programs were
    nearly tied, at 14 to 16 of 18 checks, and none was perfect. Haiku was again about 5 times as fast (section 12).
+   On high effort instead of medium, Haiku's plans scored 18 of 20, but its programs passed the same number of checks.
 
 Most results are **one run each**, so treat small differences as hints.
 
